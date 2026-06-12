@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trackit</title>
+  <link rel="stylesheet" href="../styles/shared.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="popup-header">
+      <div class="brand">
+        <div class="brand-icon">T</div>
+        <div>
+          <h1 class="brand-name">Trackit</h1>
+          <p class="brand-date" id="currentDate"></p>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-sm" id="openDashboard" title="Open Dashboard">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      </button>
+    </header>
+
+    <!-- Focus Score -->
+    <div class="score-section animate-fade-in">
+      <canvas id="gaugeCanvas" width="160" height="160"></canvas>
+      <div class="score-label" id="scoreLabel"></div>
+    </div>
+
+    <!-- Today's Stats -->
+    <div class="stats-row animate-fade-in" style="animation-delay: 100ms">
+      <div class="stat-box">
+        <div class="stat-value" id="totalTime">0m</div>
+        <div class="stat-label">Total Time</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="totalSites">0</div>
+        <div class="stat-label">Sites</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="productivePercent">0%</div>
+        <div class="stat-label">Productive</div>
+      </div>
+    </div>
+
+    <!-- Top Domains -->
+    <div class="card animate-fade-in" style="animation-delay: 200ms">
+      <div class="card-title"><span class="icon"></span> Top Sites Today</div>
+      <div id="topDomains" class="domain-list stagger">
+        <p class="text-muted text-center" style="padding: 12px 0; font-size: 13px;">Start browsing to see your stats</p>
+      </div>
+    </div>
+
+    <!-- Goal Progress -->
+    <div class="card animate-fade-in" style="animation-delay: 300ms">
+      <div class="card-title"><span class="icon"></span> Goals</div>
+      <div id="goalsList" class="goals-list stagger">
+        <p class="text-muted text-center" style="padding: 12px 0; font-size: 13px;">No goals set — open dashboard to add</p>
+      </div>
+    </div>
+
+    <!-- Open Dashboard CTA -->
+    <button class="btn btn-primary w-full animate-fade-in open-dashboard-btn" style="animation-delay: 400ms" id="openDashboardBtn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z"/></svg>
+      Open Full Dashboard
+    </button>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

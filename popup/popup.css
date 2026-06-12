@@ -1,0 +1,222 @@
+/* ============================================
+   Trackit — Popup Styles
+   ============================================ */
+
+body {
+  width: 380px;
+  min-height: 480px;
+  overflow-x: hidden;
+
+  background: var(--bg-primary);
+}
+
+.popup-container {
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+
+
+}
+
+/* ---- Header ---- */
+.popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.brand-icon {
+  font-size: 24px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-md);
+}
+
+.brand-name {
+  font-size: var(--font-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.brand-date {
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+}
+
+/* ---- Score Section ---- */
+.score-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-sm) 0;
+}
+
+.score-section canvas {
+  margin-bottom: var(--space-xs);
+}
+
+.score-label {
+  font-size: var(--font-sm);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ---- Stats Row ---- */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+}
+
+.stat-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-md);
+  text-align: center;
+  transition: all var(--transition-fast);
+}
+
+.stat-box:hover {
+  border-color: var(--border);
+  background: var(--bg-surface-hover);
+}
+
+.stat-value {
+  font-size: var(--font-lg);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* ---- Domain List ---- */
+.domain-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.domain-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  border-radius: var(--radius-sm);
+  transition: background var(--transition-fast);
+}
+
+.domain-item:hover {
+  background: var(--bg-surface-hover);
+}
+
+.domain-rank {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-xs);
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.domain-rank.rank-1 {
+  background: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+}
+
+.domain-rank.rank-2 {
+  background: rgba(148, 163, 184, 0.15);
+  color: #94a3b8;
+}
+
+.domain-rank.rank-3 {
+  background: rgba(180, 83, 9, 0.15);
+  color: #d97706;
+}
+
+.domain-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.domain-name {
+  font-size: var(--font-sm);
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.domain-category {
+  font-size: var(--font-xs);
+  color: var(--text-muted);
+}
+
+.domain-time {
+  font-size: var(--font-sm);
+  font-weight: 600;
+  color: var(--accent-secondary);
+  flex-shrink: 0;
+}
+
+/* ---- Goals List ---- */
+.goals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.goal-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.goal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.goal-label {
+  font-size: var(--font-sm);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.goal-status {
+  font-size: var(--font-xs);
+  font-weight: 600;
+}
+
+/* ---- Open Dashboard Button ---- */
+.open-dashboard-btn {
+  margin-top: auto;
+  padding: 12px;
+  font-size: var(--font-md);
+  font-weight: 600;
+  border-radius: var(--radius-md);
+}

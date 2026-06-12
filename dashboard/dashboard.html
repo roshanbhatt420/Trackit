@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trackit</title>
+  <link rel="stylesheet" href="../styles/shared.css">
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="dash-header">
+    <div class="dash-header-left">
+      <div class="brand-icon-lg">T</div>
+      <div>
+        <h1 class="dash-title">Trackit</h1>
+        <p class="dash-subtitle" id="dateRange"></p>
+      </div>
+    </div>
+    <div class="dash-header-right">
+      <div class="header-stat">
+        <span class="header-stat-value" id="headerScore">—</span>
+        <span class="header-stat-label">Focus</span>
+      </div>
+      <div class="header-stat">
+        <span class="header-stat-value" id="headerTime">—</span>
+        <span class="header-stat-label">Today</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <!-- Row 1: Score + Categories + Stats -->
+    <div class="dash-row dash-row-top">
+      <!-- Focus Score -->
+      <div class="card animate-slide-up" id="focusCard">
+        <div class="card-title"><span class="icon"></span> Focus Score</div>
+        <div class="gauge-wrapper">
+          <canvas id="focusGauge" width="200" height="200"></canvas>
+          <div class="score-meta" id="scoreMeta"></div>
+        </div>
+        <div class="focus-trend">
+          <canvas id="trendChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Category Breakdown -->
+      <div class="card animate-slide-up" style="animation-delay: 80ms" id="categoryCard">
+        <div class="card-title"><span class="icon"></span> Categories</div>
+        <div class="category-chart-wrapper">
+          <canvas id="donutChart" width="180" height="180"></canvas>
+          <div id="categoryLegend" class="category-legend"></div>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="card animate-slide-up" style="animation-delay: 160ms" id="statsCard">
+        <div class="card-title"><span class="icon"></span> Today's Summary</div>
+        <div class="quick-stats" id="quickStats"></div>
+      </div>
+    </div>
+
+    <!-- Row 2: Goals -->
+    <div class="card animate-slide-up" style="animation-delay: 240ms" id="goalsCard">
+      <div class="card-title">
+        <span class="icon"></span> Goals
+        <button class="btn btn-primary btn-sm" id="addGoalBtn" style="margin-left:auto">+ Add Goal</button>
+      </div>
+      <div id="goalsList" class="goals-grid"></div>
+    </div>
+
+    <!-- Row 3: Box Plot + Heatmap -->
+    <div class="dash-row">
+      <!-- Bar Plot -->
+      <div class="card animate-slide-up" style="animation-delay: 320ms">
+        <div class="card-title"><span class="icon"></span> Weekly Usage</div>
+        <canvas id="barPlotChart"></canvas>
+      </div>
+
+      <!-- Heatmap -->
+      <div class="card animate-slide-up" style="animation-delay: 400ms">
+        <div class="card-title"><span class="icon"></span> Activity Heatmap</div>
+        <div id="heatmapContainer"></div>
+      </div>
+    </div>
+
+    <!-- Row 4: Weekly Summary + Top Domains -->
+    <div class="dash-row">
+      <!-- Weekly Summary -->
+      <div class="card animate-slide-up" style="animation-delay: 480ms">
+        <div class="card-title"><span class="icon"></span> Weekly Summary</div>
+        <div id="weeklySummary" class="weekly-summary"></div>
+      </div>
+
+      <!-- Domain Leaderboard -->
+      <div class="card animate-slide-up" style="animation-delay: 560ms">
+        <div class="card-title"><span class="icon"></span> Top Domains (7 Days)</div>
+        <div id="domainLeaderboard" class="domain-leaderboard"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add Goal Modal -->
+  <div id="goalModal" class="goal-modal" style="display:none">
+    <div class="goal-modal-content card">
+      <h3 style="margin-bottom: 16px; font-size: 16px;">New Goal</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label class="label">Goal Type</label>
+          <select class="select" id="goalType">
+            <option value="time_limit">Time Limit (max per day)</option>
+            <option value="time_target">Time Target (min per day)</option>
+            <option value="visit_limit">Visit Limit (max visits)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="label">Category</label>
+          <select class="select" id="goalCategory"></select>
+        </div>
+        <div class="form-group" id="timeInputGroup">
+          <label class="label">Hours</label>
+          <input type="number" class="input" id="goalHours" value="1" min="0.25" step="0.25">
+        </div>
+        <div class="form-group" id="visitInputGroup" style="display:none">
+          <label class="label">Max Visits</label>
+          <input type="number" class="input" id="goalVisits" value="10" min="1" step="1">
+        </div>
+        <div class="form-group" style="grid-column: 1/-1">
+          <label class="label">Label</label>
+          <input type="text" class="input" id="goalLabel" placeholder="e.g., Less than 1hr social media">
+        </div>
+      </div>
+      <div class="flex gap-sm" style="margin-top: 16px; justify-content: flex-end;">
+        <button class="btn btn-ghost" id="cancelGoal">Cancel</button>
+        <button class="btn btn-primary" id="saveGoal">Save Goal</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="dashboard.js"></script>
+</body>
+
+</html>
